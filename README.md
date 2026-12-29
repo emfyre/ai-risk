@@ -6,13 +6,13 @@ This repository is a snapshot of the live dashboard, taken on 29 December 2026. 
 
 ## What it covers
 
-- **152 cases**, in three groups:
+- **151 cases**, in three groups:
   - **AI-assisted attacks:** attackers used AI, for example AI-written phishing or malware, deepfake or voice-clone fraud, or AI agents carrying out intrusions.
   - **Rogue or hijacked AI:** AI systems that acted beyond their instructions or were turned against the organisation running them, for example through prompt injection, a poisoned AI supply chain, or data leaking through an AI tool.
   - **AI technical failures:** AI outages, harmful or wrong output, and AI agents that deleted data.
 - **46 government and regulator actions:** laws and rules, guidance, investigations, security advisories, warnings to financial firms, government plans and international statements.
 
-Coverage: cases and actions made public between 1 January and 29 December 2026, checked again for updates on 29 December 2026.
+Coverage: cases and actions made public between 1 January and 29 December 2026, checked again for updates on 29 December 2026, and every case and action rechecked against its sources the same day.
 
 ## How cases were chosen and labelled
 
@@ -27,7 +27,7 @@ Coverage: cases and actions made public between 1 January and 29 December 2026, 
 | Path | What it is |
 | --- | --- |
 | `index.html` | Standalone dashboard. Open it in a browser, or serve it with GitHub Pages. It has the data and the d3 chart library built in, and works offline. |
-| `data/incidents.json` | The 152 cases. |
+| `data/incidents.json` | The 151 cases. |
 | `data/measures.json` | The 46 government and regulator actions. |
 | `dashboard/page.html` | The page code of the live dashboard. It runs on Claude's dashboard framework, so it does not open as a working page on its own. |
 
