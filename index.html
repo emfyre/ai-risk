@@ -12,7 +12,7 @@
   --font-anthropic-serif: Georgia, "Times New Roman", serif; }
 html, body { margin: 0; }
 body { background: #191919; }
-body.sa-light { background: #ffffff; }
+body.sa-light { background: #faf9f5; }
 .sa-wrap { max-width: 1280px; margin: 0 auto; padding: 12px; }
 .dash-select { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 8px; border: 1px solid; border-radius: 8px; max-width: 100%; }
 .dash-skeleton { opacity: .5; }
@@ -131,7 +131,7 @@ THIS SOFTWARE. -->
 .ar-theme-toggle .ar-theme-icon { font-size: 1.1em; line-height: 1; }
 .ar-theme-toggle:focus-visible { outline: 2px solid var(--ar-c0, #257de0); outline-offset: 2px; }
 .ar.ar-light, .ar.ar-dark { background: var(--color-bg); padding: var(--cds-pad-lg); border-radius: var(--cds-radius); }
-.ar.ar-light { color-scheme: light; --color-bg: #ffffff; --color-panel: #fafafa; --color-fg: rgba(0,0,0,.88); --color-fg-muted: rgba(0,0,0,.62); --color-border-line: rgba(0,0,0,.12); --color-ok: #10a122; --color-warn: #b97800; --color-bad: #dc3c3d; --cds-chart-muted: #c9c9c9; --cds-chart-axis: #c2c2c2; --cds-text-secondary: rgba(0,0,0,.62); --cds-surface-popover: #ffffff; --cds-border: rgba(0,0,0,.12); --cds-shadow-popover: 0 8px 24px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.08); --ar-c0: #257de0; --ar-c1: #f47230; --ar-c2: #00a888; --ar-c3: #d28e05; }
+.ar.ar-light { color-scheme: light; --color-bg: #faf9f5; --color-panel: #ffffff; --color-fg: #1f1e1d; --color-fg-muted: #6b6a66; --color-border-line: #e3e1da; --color-ok: #10a122; --color-warn: #b97800; --color-bad: #dc3c3d; --cds-chart-muted: #c9c7bf; --cds-chart-axis: #8a8984; --cds-text-secondary: #6b6a66; --cds-surface-popover: #ffffff; --cds-border: #e3e1da; --cds-shadow-popover: 0 8px 24px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.08); --ar-c0: #257de0; --ar-c1: #f47230; --ar-c2: #00a888; --ar-c3: #d28e05; }
 .ar.ar-dark { color-scheme: dark; --color-bg: #191919; --color-panel: #222222; --color-fg: rgba(255,255,255,.92); --color-fg-muted: rgba(255,255,255,.62); --color-border-line: rgba(255,255,255,.14); --color-ok: #3fbf4f; --color-warn: #e0a42a; --color-bad: #ef6a6a; --cds-chart-muted: #4a4a4a; --cds-chart-axis: #4a4a4a; --cds-text-secondary: rgba(255,255,255,.62); --cds-surface-popover: #303030; --cds-border: rgba(255,255,255,.14); --cds-shadow-popover: 0 8px 24px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.3); --ar-c0: #4b9cf0; --ar-c1: #f07a3e; --ar-c2: #1cc3a0; --ar-c3: #e2a628; }
 .ar.ar-dark .dash-select, .ar.ar-light .dash-select { background-color: var(--color-panel); color: var(--color-fg); border-color: var(--color-border-line); }
 .ar-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--cds-gap-md); }
@@ -139,10 +139,13 @@ THIS SOFTWARE. -->
 .ar-types dl { margin: 0; }
 .ar-types dt { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-sm); }
 .ar-types dd { margin: 2px 0 0; font-size: var(--cds-font-size-caption); line-height: 1.5; color: var(--color-fg-muted); }
-@media print { .ar-theme-toggle { display: none; } }
+.ar-home { display: inline-block; margin-bottom: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-decoration: none; }
+.ar-home:hover, .ar-home:focus-visible { color: var(--color-fg); text-decoration: underline; }
+@media print { .ar-theme-toggle, .ar-home { display: none; } }
 </style>
 <div class="ar">
   <header id="top">
+    <a class="ar-home" href="https://techriskboard.com/" target="_top">← Tech Risk Board</a>
     <div class="ar-top">
       <h1>AI risk and cyber watch 2026</h1>
       <button type="button" class="ar-theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme"><span class="ar-theme-icon" aria-hidden="true">☀</span><span class="ar-theme-text">Light</span></button>
