@@ -872,5 +872,43 @@
   "id": "gm46",
   "month_num": 12,
   "month": "December"
+ },
+ {
+  "date": "2026-12-16",
+  "date_approx": false,
+  "body": "Attorneys general of Rhode Island, Kentucky, New Hampshire and New Mexico",
+  "title": "Lawsuit seeking safety checks on frontier AI",
+  "country": "United States",
+  "region": "North America",
+  "kind": "Investigation or penalty",
+  "topic": "General AI safety rules; Frontier AI cyber risk",
+  "status": "Investigation open",
+  "summary": "Four states sued nine AI developers, including OpenAI, Anthropic, Google, Meta, DeepSeek and Alibaba, in federal court. They ask the court to require independent safety audits before release and to halt high-risk systems until experts verify they are safe, citing risks including cyberattacks and loss of control. The claims are untested.",
+  "s1": "OPB",
+  "u1": "https://opb.org/article/2026/12/16/states-sue-openai-meta-anthropic-and-chinese-ai-firms-over-safety",
+  "s2": "PYMNTS",
+  "u2": "https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/",
+  "id": "gm47",
+  "month_num": 12,
+  "month": "December"
+ },
+ {
+  "date": "2026-05-25",
+  "date_approx": false,
+  "body": "India CERT-In",
+  "title": "Blueprint for defending against AI-assisted exploitation of flaws",
+  "country": "India",
+  "region": "Asia-Pacific",
+  "kind": "Guidance or standard",
+  "topic": "Frontier AI cyber risk",
+  "status": "Published",
+  "summary": "CERT-In set out a framework for organisations, especially in government, finance, telecoms, health and energy, to cut their exposure to AI-assisted exploitation of software flaws. It covers governance, patching, supply chain, AI-aware monitoring and incident response.",
+  "s1": "CERT-In (blueprint PDF)",
+  "u1": "https://it.delhi.gov.in/sites/default/files/IT/generic_multiple_files/blueprint_defendingai_assisted_exploitataion.pdf",
+  "s2": "",
+  "u2": "",
+  "id": "gm48",
+  "month_num": 5,
+  "month": "May"
  }
 ]
