@@ -6,6 +6,8 @@
 .ar h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
 .ar-lede { font-size: var(--cds-font-size-body); line-height: 1.55; margin: 0; }
 .ar-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ar-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; padding-top: var(--cds-gap-md, 12px); border-top: 1px solid var(--color-border-line); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ar-foot a { color: inherit; }
 .ar-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
 .ar-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-md); }
 @container (min-width: 640px) { .ar-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -60,8 +62,9 @@
 .ar-notes summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
 .ar-notes p, .ar-notes li { font-size: var(--cds-font-size-caption); line-height: 1.55; }
 @media print { .ar-filterbar .ar-btn { display: none; } .ar-tablewrap { max-height: none; overflow: visible; } .ar-detail { position: static; } }
-.ar-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-md); flex-wrap: wrap; }
-.ar-theme-toggle { display: inline-flex; align-items: center; gap: 6px; flex: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 12px; cursor: pointer; }
+.ar-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-md); }
+.ar-top h1 { flex: 1 1 auto; min-width: 0; }
+.ar-theme-toggle { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 6px 12px; cursor: pointer; margin-top: 6px; white-space: nowrap; }
 .ar-theme-toggle .ar-theme-icon { font-size: 1.1em; line-height: 1; }
 .ar-theme-toggle:focus-visible { outline: 2px solid var(--ar-c0, #257de0); outline-offset: 2px; }
 .ar.ar-light, .ar.ar-dark { background: var(--color-bg); padding: var(--cds-pad-lg); border-radius: var(--cds-radius); }
@@ -345,6 +348,10 @@
       <li>Figures such as money lost and records stolen are as each source reported them. Some, such as the Mexican records count, come from the security firm rather than the victim.</li>
     </ul>
   </details>
+  <footer class="ar-foot">
+    <span>Last updated 30 December 2026</span>
+    <span>© 2026 emfyre. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. Sources are linked in each entry.</span>
+  </footer>
 </div>
 
 <script>
