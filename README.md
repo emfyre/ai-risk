@@ -2,17 +2,17 @@
 
 A dashboard of significant AI-related cyber cases made public in 2026, plus notable government and regulator actions on AI risk.
 
-This repository is a snapshot of the live dashboard, taken on 30 December 2026. Later updates to the live dashboard reach this repository only when a new snapshot is pushed.
+This repository is a snapshot of the live dashboard, taken on 31 December 2026. Later updates to the live dashboard reach this repository only when a new snapshot is pushed.
 
 ## What it covers
 
-- **157 cases**, in three groups:
+- **159 cases**, in three groups:
   - **AI-assisted attacks:** attackers used AI, for example AI-written phishing or malware, deepfake or voice-clone fraud, or AI agents carrying out intrusions.
   - **Rogue or hijacked AI:** AI systems that acted beyond their instructions or were turned against the organisation running them, for example through prompt injection, a poisoned AI supply chain, or data leaking through an AI tool.
   - **AI technical failures:** AI outages, harmful or wrong output, and AI agents that deleted data.
 - **48 government and regulator actions:** laws and rules, guidance, investigations, security advisories, warnings to financial firms, government plans and international statements.
 
-Coverage: cases and actions made public between 1 January and 30 December 2026. Every case and action was rechecked against its sources on 29 December 2026, and new cases were added on 30 December 2026.
+Coverage: cases and actions made public between 1 January and 31 December 2026. Every case and action was rechecked against its sources on 29 December 2026, and new cases were added on 30 and 31 December 2026.
 
 ## How cases were chosen and labelled
 
@@ -27,7 +27,7 @@ Coverage: cases and actions made public between 1 January and 30 December 2026. 
 | Path | What it is |
 | --- | --- |
 | `index.html` | Standalone dashboard. Open it in a browser, or serve it with GitHub Pages. It has the data and the d3 chart library built in, and works offline. |
-| `data/incidents.json` | The 157 cases. |
+| `data/incidents.json` | The 159 cases. |
 | `data/measures.json` | The 48 government and regulator actions. |
 | `dashboard/page.html` | The page code of the live dashboard. It runs on Claude's dashboard framework, so it does not open as a working page on its own. |
 
