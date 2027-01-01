@@ -21,6 +21,21 @@
 .ar-btn { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background-color: var(--color-bg); color: var(--color-fg); cursor: pointer; }
 .ar-btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 .ar-count { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ar-timebar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm) var(--cds-gap-md); }
+.ar-timebar .ar-muted { margin: 0; }
+.ar-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--color-border-line); border-radius: 999px; background-color: var(--color-panel); }
+.ar-seg button { font: inherit; font-size: var(--cds-font-size-caption); border: 0; background: transparent; color: var(--color-fg-muted); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.ar-seg button[aria-pressed="true"] { background-color: var(--color-fg); color: var(--color-bg); font-weight: var(--cds-font-weight-medium); }
+.ar-seg button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.ar-more { margin-top: var(--cds-gap-sm); }
+.ar-more > summary { cursor: pointer; width: fit-content; font-size: var(--cds-font-size-caption); color: var(--color-fg); }
+.ar-more[open] > summary { margin-bottom: var(--cds-gap-sm); }
+.ar-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ar-tags:empty { display: none; }
+.ar-tag { font: inherit; font-size: var(--cds-font-size-caption); display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background-color: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+.ar-tag .ar-x { color: var(--color-fg-muted); font-size: 1.1em; line-height: 1; }
+.ar-tag:hover .ar-x { color: var(--color-fg); }
+.ar-tag:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 .ar-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-md); }
 @container (min-width: 640px) { .ar-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } #card-month { grid-column: 1 / -1; } }
 @container (min-width: 1000px) { .ar-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); } #card-month { grid-column: span 2; } }
@@ -91,63 +106,69 @@
     <p class="ar-muted">Covers cases made public since 1 January 2026, with news checked up to 31 December 2026. Compiled from company, government and regulator statements, AI company and security firm reports, police and court records, and the press. A sourced selection, not a complete count.</p>
   </header>
 
+  <section class="ar-timebar" id="timebar" aria-label="Time period">
+    <div class="ar-seg" role="group" aria-label="Time period" data-draw="time-switch" data-source="incidents"></div>
+    <p class="ar-muted">The figures, charts and lists below follow this choice. Dates are when a case was made public.</p>
+  </section>
+
   <section class="ar-tiles" id="headline">
     <div class="ar-card ar-tile" id="tile-total" data-embeddable="">
       <div class="ar-label">Cases watched</div>
-      <div class="ar-big dash-skeleton" data-draw="t-total" data-source="summary" data-field="total" data-row="0">—</div>
-      <div class="ar-label"><span data-draw="t-confirmed" data-source="summary" data-field="confirmed" data-row="0">—</span> confirmed by the organisation or an authority</div>
+      <div class="ar-big dash-skeleton" data-draw="t-total" data-source="period" data-field="total" data-row="0">—</div>
+      <div class="ar-label"><span data-draw="t-confirmed" data-source="period" data-field="confirmed" data-row="0">—</span> confirmed by the organisation or an authority</div>
     </div>
     <div class="ar-card ar-tile" id="tile-attack" data-embeddable="">
       <div class="ar-label"><span class="ar-sw" data-cat="0"></span>AI-assisted attacks</div>
-      <div class="ar-big dash-skeleton" data-draw="t-attack" data-source="summary" data-field="attack" data-row="0">—</div>
-      <div class="ar-label"><span data-draw="t-auth" data-source="summary" data-field="attack_authority" data-row="0">—</span> where the victim or an authority said AI was used</div>
+      <div class="ar-big dash-skeleton" data-draw="t-attack" data-source="period" data-field="attack" data-row="0">—</div>
+      <div class="ar-label"><span data-draw="t-auth" data-source="period" data-field="attack_authority" data-row="0">—</span> where the victim or an authority said AI was used</div>
     </div>
     <div class="ar-card ar-tile" id="tile-rogue" data-embeddable="">
       <div class="ar-label"><span class="ar-sw" data-cat="1"></span>Rogue or hijacked AI</div>
-      <div class="ar-big dash-skeleton" data-draw="t-rogue" data-source="summary" data-field="rogue" data-row="0">—</div>
-      <div class="ar-label"><span data-draw="t-beyond" data-source="summary" data-field="beyond" data-row="0">—</span> where an AI agent acted beyond its instructions</div>
+      <div class="ar-big dash-skeleton" data-draw="t-rogue" data-source="period" data-field="rogue" data-row="0">—</div>
+      <div class="ar-label"><span data-draw="t-beyond" data-source="period" data-field="beyond" data-row="0">—</span> where an AI agent acted beyond its instructions</div>
     </div>
     <div class="ar-card ar-tile" id="tile-fail" data-embeddable="">
       <div class="ar-label"><span class="ar-sw" data-cat="2"></span>AI technical failures</div>
-      <div class="ar-big dash-skeleton" data-draw="t-fail" data-source="summary" data-field="failure" data-row="0">—</div>
-      <div class="ar-label"><span data-draw="t-deleted" data-source="summary" data-field="deleted" data-row="0">—</span> where an AI agent deleted live data</div>
+      <div class="ar-big dash-skeleton" data-draw="t-fail" data-source="period" data-field="failure" data-row="0">—</div>
+      <div class="ar-label"><span data-draw="t-deleted" data-source="period" data-field="deleted" data-row="0">—</span> where an AI agent deleted live data</div>
     </div>
   </section>
 
   <section class="ar-card" id="explore">
     <h2>Filter the cases</h2>
-    <p class="ar-muted">Filters combine, and every chart and the list below follow them. Pressing a bar in a chart also sets its filter.</p>
+    <p class="ar-muted">Filters combine, and every chart and the list below follow them. Pressing a bar in a chart also sets its filter, and pressing a month in the month chart shows just that month.</p>
     <div class="ar-filters" id="filters">
       <label>Category<select class="dash-select" data-draw="f-category" aria-label="Category" data-source="incidents"></select></label>
-      <label>Type<select class="dash-select" data-draw="f-type" aria-label="Type" data-source="incidents"></select></label>
       <label>Sector<select class="dash-select" data-draw="f-sector" aria-label="Sector" data-source="incidents"></select></label>
       <label>Region<select class="dash-select" data-draw="f-region" aria-label="Region" data-source="incidents"></select></label>
-      <label>Country<select class="dash-select" data-draw="f-country" aria-label="Country" data-source="incidents"></select></label>
-      <label>Month<select class="dash-select" data-draw="f-month" aria-label="Month" data-source="incidents"></select></label>
-      <label>Impact<select class="dash-select" data-draw="f-impact" aria-label="Impact" data-source="incidents"></select></label>
-      <label>Status<select class="dash-select" data-draw="f-status" aria-label="Status" data-source="incidents"></select></label>
-      <label>AI link certainty<select class="dash-select" data-draw="f-ailink" aria-label="AI link certainty" data-source="incidents"></select></label>
     </div>
+    <details class="ar-more" id="more-filters">
+      <summary>More filters</summary>
+      <div class="ar-filters">
+        <label>Type<select class="dash-select" data-draw="f-type" aria-label="Type" data-source="incidents"></select></label>
+        <label>Country<select class="dash-select" data-draw="f-country" aria-label="Country" data-source="incidents"></select></label>
+        <label>Main impact<select class="dash-select" data-draw="f-impact" aria-label="Main impact" data-source="incidents"></select></label>
+        <label>Status<select class="dash-select" data-draw="f-status" aria-label="Status" data-source="incidents"></select></label>
+        <label>AI link certainty<select class="dash-select" data-draw="f-ailink" aria-label="AI link certainty" data-source="incidents"></select></label>
+      </div>
+    </details>
     <div class="ar-filterbar">
+      <span class="ar-count">Showing <b data-draw="f-count" data-source="filtered_summary" data-field="n" data-row="0">—</b> of <span data-draw="f-total" data-source="period" data-field="total" data-row="0">—</span> cases</span>
+      <div class="ar-tags" data-draw="f-tags" data-source="filtered" aria-label="Filters in use"></div>
       <button type="button" class="ar-btn" id="reset">Clear filters</button>
-      <span class="ar-count">Showing <b data-draw="f-count" data-source="filtered_summary" data-field="n" data-row="0">—</b> of <span data-draw="f-total" data-source="summary" data-field="total" data-row="0">—</span> cases</span>
     </div>
   </section>
 
   <section class="ar-charts" id="charts">
     <div class="ar-card" id="card-month" data-embeddable="">
       <h2>Cases by month made public</h2>
+      <p class="ar-muted">Press a month to show just that month, and press it again to clear it.</p>
       <div class="ar-legend" id="legend-month">
         <span><span class="ar-sw" data-cat="0"></span>AI-assisted attack</span>
         <span><span class="ar-sw" data-cat="1"></span>Rogue or hijacked AI</span>
         <span><span class="ar-sw" data-cat="2"></span>AI technical failure</span>
       </div>
       <div class="ar-chart" data-draw="chart-month" data-source="by_month"></div>
-    </div>
-    <div class="ar-card" id="card-category" data-embeddable="">
-      <h2>By category</h2>
-      <p class="ar-muted">Press a bar to filter.</p>
-      <div class="ar-chart" data-draw="chart-category" data-source="by_category"></div>
     </div>
     <div class="ar-card" id="card-type" data-embeddable="">
       <h2>By type</h2>
@@ -156,18 +177,13 @@
     </div>
     <div class="ar-card" id="card-sector" data-embeddable="">
       <h2>By sector</h2>
-      <p class="ar-muted">Who was hit or harmed. AI firms count as a sector when their own systems or service failed, and people hit directly count as individuals. A case that hit several sectors counts under each, so bars can add up to more than the total.</p>
+      <p class="ar-muted">Who was hit or harmed, in nine groups explained in the notes at the end. AI firms count as a sector when their own systems or service failed, and people hit directly count as individuals. A case that hit several sectors counts under each, so bars can add up to more than the total.</p>
       <div class="ar-chart" data-draw="chart-sector" data-source="by_sector"></div>
     </div>
     <div class="ar-card" id="card-region" data-embeddable="">
       <h2>By region</h2>
       <p class="ar-muted">Global means a campaign, product or service that spans regions. A case can count under more than one region.</p>
       <div class="ar-chart" data-draw="chart-region" data-source="by_region"></div>
-    </div>
-    <div class="ar-card" id="card-impact" data-embeddable="">
-      <h2>By main impact</h2>
-      <p class="ar-muted">Systems compromised means attackers got in, with data loss not yet stated.</p>
-      <div class="ar-chart" data-draw="chart-impact" data-source="by_impact"></div>
     </div>
     <div class="ar-card" id="card-ailink" data-embeddable="">
       <h2>How sure is the AI link?</h2>
@@ -254,7 +270,7 @@
       </div>
       <div class="ar-theme" id="theme-wave">
         <h3>A late-2026 wave hit governments, banks and insurers</h3>
-        <p><b data-draw="m" data-source="themes" data-field="late" data-row="0">—</b> AI-assisted attacks were made public in November and December 2026, several through the NemesIIS server flaw. Maryland, the European Commission, Allstate, Orlando Health and Peru's Interbank said AI was involved, and the UK pensions department and Global Affairs Canada said it probably or apparently was. The US Justice Department was also breached in the wave, and a security firm reportedly tied that breach to the ARTEX tool. In Singapore, the health minister said AI tools may have been used in the NHG Health breach, where data on about 1.1 million people may have been accessed. <b data-draw="m" data-source="themes" data-field="gov" data-row="0">—</b> AI-assisted attacks hit government.</p>
+        <p><b data-draw="m" data-source="themes" data-field="late" data-row="0">—</b> AI-assisted attacks were made public in November and December 2026, several through the NemesIIS server flaw. Maryland, the European Commission, Allstate, Orlando Health and Peru's Interbank said AI was involved, and the UK pensions department and Global Affairs Canada said it probably or apparently was. The US Justice Department was also breached in the wave, and a security firm reportedly tied that breach to the ARTEX tool. In Singapore, the health minister said AI tools may have been used in the NHG Health breach, where data on about 1.1 million people may have been accessed. <b data-draw="m" data-source="themes" data-field="gov" data-row="0">—</b> AI-assisted attacks hit government or defence.</p>
       </div>
       <div class="ar-theme" id="theme-deepfake">
         <h3>Cloned voices and faces drove some of the largest frauds</h3>
@@ -277,18 +293,18 @@
 
   <section class="ar-card" id="measures">
     <h2>Government and regulator actions on AI risk</h2>
-    <p class="ar-muted">Notable laws, rules, guidance, investigations, warnings and statements from governments, regulators, security agencies and international bodies on AI risk and AI security. These filters work on this section only. The incident filters above don't touch it.</p>
+    <p class="ar-muted">Notable laws, rules, guidance, investigations, warnings and statements from governments, regulators, security agencies and international bodies on AI risk and AI security. The time switch at the top applies here too. These filters work on this section only, and the case filters above don't touch it.</p>
     <div class="ar-filters" id="m-filters">
       <label>Kind<select class="dash-select" data-draw="mf-kind" aria-label="Kind of measure" data-source="measures"></select></label>
       <label>Topic<select class="dash-select" data-draw="mf-topic" aria-label="Topic" data-source="measures"></select></label>
       <label>Region<select class="dash-select" data-draw="mf-region" aria-label="Region" data-source="measures"></select></label>
       <label>Country or body<select class="dash-select" data-draw="mf-country" aria-label="Country or body" data-source="measures"></select></label>
-      <label>Month<select class="dash-select" data-draw="mf-month" aria-label="Month" data-source="measures"></select></label>
       <label>Status<select class="dash-select" data-draw="mf-status" aria-label="Status" data-source="measures"></select></label>
     </div>
     <div class="ar-filterbar">
-      <button type="button" class="ar-btn" id="m-reset">Clear these filters</button>
       <span class="ar-count">Showing <b data-draw="mf-count" data-source="m_summary" data-field="n" data-row="0">—</b> of <span data-draw="mf-total" data-source="m_summary" data-field="total" data-row="0">—</span> actions</span>
+      <div class="ar-tags" data-draw="m-tags" data-source="m_filtered" aria-label="Action filters in use"></div>
+      <button type="button" class="ar-btn" id="m-reset">Clear these filters</button>
     </div>
   </section>
 
@@ -340,7 +356,7 @@
       <li>Categories: AI-assisted attack means people used AI to attack someone else. Rogue or hijacked AI means an AI system acted beyond its instructions, or was used against its own users through a poisoned package, a malicious add-on or an exposed AI tool. AI technical failure means an AI system went down, gave harmful or false output, or took a wrong action with no attacker involved.</li>
       <li>Status: Confirmed means the organisation, a regulator, police or a government confirmed the incident. Reported means it appears in the press or a security firm's report without a statement from the organisation. Claim only means a self-report or criminal claim that could not be checked.</li>
       <li>How sure is the AI link? Confirmed by victim or authority means the organisation, police, a court or a government said AI was used. Named by a security firm or AI company means a named firm such as Microsoft, Google, CrowdStrike, Check Point or Anthropic said so. Suspected or claimed means the AI link was suspected, unattributed or claimed without detail.</li>
-      <li>Sectors describe who was hit or harmed. Government includes police, courts and public agencies. Defence covers the military and defence suppliers. Aviation covers airlines, airports and aerospace firms. Transport and logistics covers rail, post, freight and logistics. Crypto covers exchanges, wallets and crypto workers, kept apart from banks because it saw the largest AI-linked thefts. AI companies covers AI firms when their own systems, agents or services failed or were breached. Software and open source covers code projects, package registries and developers whose work an AI tool broke or a poisoned AI package reached. IT and cloud services covers cloud, software-as-a-service and security providers. Individuals covers people harmed directly, such as scam victims or chatbot users. Several or unnamed is used where a source names many victims across sectors or none at all.</li>
+      <li>Sectors describe who was hit or harmed, in nine groups. AI companies covers AI firms when their own systems, agents or services failed or were breached. Aviation and travel covers airlines, airports, aerospace firms and the rail operator Eurostar. Finance and crypto covers banks, insurers, payment firms, crypto exchanges, wallets and crypto workers. Government and defence covers public agencies, police, courts, the military and defence suppliers. Health and education covers hospitals, health services, schools, universities and research bodies. Individuals covers people harmed directly, such as scam victims or chatbot users. Other businesses covers retail, legal and professional firms, media, manufacturing, rail, post, freight and logistics. Software, IT, cloud and telecoms covers code projects, package registries and developers, cloud, software-as-a-service and security providers, and telecoms firms. Several or unnamed is used where a source names many victims across sectors or none at all.</li>
       <li>A case that touched several sectors, regions or countries is tagged with each, so a filter on any one of them finds it. The number after each filter choice is how many cases it would show with the other filters as they are set.</li>
       <li>Dates are when the case was made public. Where only an approximate date is known, the list shows the month. Some events happened earlier, such as the AWS outage from December 2025 that was reported in February.</li>
       <li>Sources searched: news outlets in several languages; reports from Microsoft, Google, Anthropic, OpenAI, CrowdStrike, ESET, Wiz and other security firms; police, court and government statements; the techriskguru.com newsletter; and AI incident trackers (AI Incident Database, hackingincidents.ai, construct.computer and the ully.com timeline). Trackers were used only to find cases. Each case links to the outlet, firm or official source.</li>
@@ -389,6 +405,24 @@ window.arYmLabel = (ym) => AR_MONTHS[Number(ym.slice(5, 7)) - 1] + ' ' + ym.slic
 window.arMonthLabel = (r) => { const ym = window.arYm(r); return ym ? window.arYmLabel(ym) : String(r.month || ''); };
 window.arMonthList = (rows) => [...new Set(rows.map(window.arYm).filter(Boolean))].sort().map(window.arYmLabel);
 window.arLate2026 = (r) => window.arYm(r) >= '2026-11' && window.arYm(r) <= '2026-12';
+window.arToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+window.arYmAdd = (ym, k) => { const t = Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1 + k; return Math.floor(t / 12) + '-' + String((t % 12) + 1).padStart(2, '0'); };
+window.arTime = (p) => { const t = (p || dash.params()).time; return t == null || t === '' ? '12m' : String(t); };
+window.arInTime = (r, t) => {
+  if (t === 'all') return true;
+  const ym = window.arYm(r);
+  if (!ym) return false;
+  if (/^\d{4}$/.test(t)) return ym.slice(0, 4) === t;
+  const today = window.arToday();
+  return ym >= window.arYmAdd(today.slice(0, 7), -11) && String(r.date) <= today;
+};
+window.arSpan = (t, rows) => {
+  const cur = window.arToday().slice(0, 7);
+  if (/^\d{4}$/.test(t)) return [t + '-01', t === cur.slice(0, 4) ? cur : t + '-12'];
+  if (t === 'all') { const yms = rows.map(window.arYm).filter(Boolean).sort(); const last = yms[yms.length - 1] || cur; return [yms[0] || cur, last > cur ? last : cur]; }
+  return [window.arYmAdd(cur, -11), cur];
+};
+window.arYears = (rows) => { const now = Number(window.arToday().slice(0, 4)); const ys = rows.map((r) => Number(window.arYm(r).slice(0, 4))).filter(Boolean); const first = Math.min(now, ...ys); const out = []; for (let y = now; y >= first; y -= 1) out.push(String(y)); return out; };
 window.AR_CATS = AR_CATS;
 window.AR_LINKS = AR_LINKS;
 window.AR_FILTERS = ['category', 'type', 'sector', 'region', 'country', 'month', 'impact', 'status', 'ai_link'];
@@ -416,7 +450,7 @@ window.arHas = (r, k, want) => {
   }
   return window.arVals(r, k).some((x) => window.arNorm(x) === w);
 };
-window.arMatch = (r, p, skip) => window.AR_FILTERS.every((k) => (Array.isArray(skip) ? skip.includes(k) : k === skip) || p[k] == null || p[k] === '' || window.arHas(r, k, p[k]));
+window.arMatch = (r, p, skip) => window.arInTime(r, window.arTime(p)) && window.AR_FILTERS.every((k) => (Array.isArray(skip) ? skip.includes(k) : k === skip) || p[k] == null || p[k] === '' || window.arHas(r, k, p[k]));
 
 dash.calc('filtered', {
   inputs: ['incidents'],
@@ -455,6 +489,27 @@ dash.calc('summary', {
   },
 });
 
+dash.calc('period', {
+  inputs: ['incidents'],
+  title: 'Totals for the time period',
+  description: 'Counts across every case in the chosen time period, ignoring the other filters.',
+  fn: (incidents) => {
+    const t = window.arTime();
+    const rows = incidents.filter((r) => window.arInTime(r, t));
+    const cat = (c) => rows.filter((r) => r.category === c);
+    return [{
+      total: rows.length,
+      confirmed: rows.filter((r) => r.status === 'Confirmed').length,
+      attack: cat(AR_CATS[0]).length,
+      attack_authority: cat(AR_CATS[0]).filter((r) => r.ai_link === AR_LINKS[0]).length,
+      rogue: cat(AR_CATS[1]).length,
+      beyond: rows.filter((r) => r.type === 'Agent acted beyond its instructions').length,
+      failure: cat(AR_CATS[2]).length,
+      deleted: cat(AR_CATS[2]).filter((r) => r.impact === 'Data deleted').length,
+    }];
+  },
+});
+
 dash.calc('themes', {
   inputs: ['incidents'],
   title: 'Counts behind the observations across the cases',
@@ -467,7 +522,7 @@ dash.calc('themes', {
       undisclosed: t('AI-enabled hack, method not disclosed'),
       artex: incidents.filter((r) => /ARTEX/.test((r.summary || '') + ' ' + (r.actor || ''))).length,
       late: att.filter(window.arLate2026).length,
-      gov: att.filter((r) => window.arHas(r, 'sector', 'Government')).length,
+      gov: att.filter((r) => window.arHas(r, 'sector', 'Government and defence')).length,
       deepfake: t('Deepfake or voice-clone fraud'),
       beyond: t('Agent acted beyond its instructions'),
       supply: t('AI supply-chain compromise'),
@@ -489,12 +544,11 @@ dash.calc('filtered_summary', {
 dash.calc('by_month', {
   inputs: ['filtered', 'incidents'],
   title: 'Cases by month and category',
-  description: 'Cases matching the filters, counted by month made public and split by category, from the first month with a case to the latest.',
+  description: 'Cases matching the filters, counted by month made public and split by category, over every month of the chosen time period.',
   fn: (filtered, incidents) => {
-    const yms = (incidents || filtered).map(window.arYm).filter(Boolean).sort();
-    if (!yms.length) return [];
-    let y = Number(yms[0].slice(0, 4)), mo = Number(yms[0].slice(5, 7));
-    const ey = Number(yms[yms.length - 1].slice(0, 4)), em = Number(yms[yms.length - 1].slice(5, 7));
+    const [from, to] = window.arSpan(window.arTime(), incidents || filtered);
+    let y = Number(from.slice(0, 4)), mo = Number(from.slice(5, 7));
+    const ey = Number(to.slice(0, 4)), em = Number(to.slice(5, 7));
     const out = [];
     while (y < ey || (y === ey && mo <= em)) {
       const ym = y + '-' + String(mo).padStart(2, '0');
@@ -516,11 +570,9 @@ function arCount(key, order) {
     return rows.sort((a, b) => b.n - a.n || (a[key] < b[key] ? -1 : 1));
   };
 }
-dash.calc('by_category', { inputs: ['filtered'], title: 'Cases by category', description: 'Cases matching the filters, counted by category.', fn: arCount('category', AR_CATS) });
 dash.calc('by_type', { inputs: ['filtered'], title: 'Cases by type', description: 'Cases matching the filters, counted by type, with the category each type belongs to.', fn: (filtered) => arCount('type')(filtered).map((r) => ({ ...r, category: (filtered.find((x) => x.type === r.type) || {}).category })) });
 dash.calc('by_sector', { inputs: ['filtered'], title: 'Cases by sector', description: 'Cases matching the filters, counted by sector.', fn: (filtered) => { const rows = arCount('sector')(filtered); return rows.filter((r) => r.sector !== 'Several or unnamed').concat(rows.filter((r) => r.sector === 'Several or unnamed')); } });
 dash.calc('by_region', { inputs: ['filtered'], title: 'Cases by region', description: 'Cases matching the filters, counted by region.', fn: arCount('region') });
-dash.calc('by_impact', { inputs: ['filtered'], title: 'Cases by main impact', description: 'Cases matching the filters, counted by their main impact.', fn: arCount('impact') });
 dash.calc('by_ailink', { inputs: ['filtered'], title: 'Cases by how sure the AI link is', description: 'Cases matching the filters, counted by who said AI was involved.', fn: arCount('ai_link', AR_LINKS) });
 
 window.arFmt = {
@@ -549,10 +601,43 @@ document.querySelectorAll('.ar-sw[data-cat]').forEach((s) => { s.style.backgroun
     });
   }
   [['lede-total', 'total'], ['lede-attack', 'attack'], ['lede-late', 'late'], ['lede-rogue', 'rogue'], ['lede-fail', 'failure'],
-   ['lede-sector', 'top_sector'], ['lede-sector-n', 'top_sector_n'],
-   ['t-total', 'total'], ['t-confirmed', 'confirmed'], ['t-attack', 'attack'], ['t-auth', 'attack_authority'],
-   ['t-rogue', 'rogue'], ['t-beyond', 'beyond'], ['t-fail', 'failure'], ['t-deleted', 'deleted'], ['f-total', 'total']]
+   ['lede-sector', 'top_sector'], ['lede-sector-n', 'top_sector_n']]
     .forEach(([n, f]) => field(n, 'summary', f));
+  [['t-total', 'total'], ['t-confirmed', 'confirmed'], ['t-attack', 'attack'], ['t-auth', 'attack_authority'],
+   ['t-rogue', 'rogue'], ['t-beyond', 'beyond'], ['t-fail', 'failure'], ['t-deleted', 'deleted'], ['f-total', 'total']]
+    .forEach(([n, f]) => field(n, 'period', f));
+
+  dash.draw('time-switch', (el) => {
+    const d = dash.data('incidents');
+    const rows = d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
+    const cur = window.arTime();
+    const opts = [['12m', 'Last 12 months']].concat(window.arYears(rows).map((y) => [y, y]), [['all', 'All']]);
+    el.replaceChildren(...opts.map(([v, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.dataset.time = v;
+      b.setAttribute('aria-pressed', v === cur ? 'true' : 'false');
+      b.onclick = () => { window.arState.sel = null; dash.setParams({ time: v === '12m' ? null : v, month: null }); };
+      return b;
+    }));
+  });
+
+  window.arTags = (el, items) => {
+    el.replaceChildren(...items.map(([label, value, clear]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ar-tag';
+      b.setAttribute('aria-label', 'Remove filter ' + label + ': ' + value);
+      const x = document.createElement('span'); x.className = 'ar-x'; x.setAttribute('aria-hidden', 'true'); x.textContent = '×';
+      b.append(document.createTextNode(label + ': ' + value), x);
+      b.onclick = clear;
+      return b;
+    }));
+  };
+  const TAG_LABELS = { category: 'Category', type: 'Type', sector: 'Sector', region: 'Region', country: 'Country', month: 'Month', impact: 'Main impact', status: 'Status', ai_link: 'AI link' };
+  dash.draw('f-tags', (el) => {
+    dash.data('filtered');
+    const p = dash.params();
+    window.arTags(el, window.AR_FILTERS.filter((k) => p[k] != null && p[k] !== '').map((k) => [TAG_LABELS[k] || k, String(p[k]), () => { window.arState.sel = null; dash.setParams({ [k]: null }); }]));
+  });
   field('f-count', 'filtered_summary', 'n');
 
   const uniq = (rows, k) => Array.from(new Set(rows.flatMap((r) => window.arVals(r, k)))).sort();
@@ -582,11 +667,13 @@ document.querySelectorAll('.ar-sw[data-cat]').forEach((s) => { s.style.backgroun
   filterSelect('f-sector', 'sector', 'All sectors', (rows) => uniq(rows, 'sector'));
   filterSelect('f-region', 'region', 'All regions', (rows) => uniq(rows, 'region'));
   filterSelect('f-country', 'country', 'All countries', (rows) => uniq(rows, 'country'));
-  filterSelect('f-month', 'month', 'All months', (rows) => window.arMonthList(rows));
   filterSelect('f-impact', 'impact', 'Any impact', (rows) => uniq(rows, 'impact'));
   filterSelect('f-status', 'status', 'Any status', (rows) => ['Confirmed', 'Reported', 'Claim only'].filter((c) => rows.some((r) => r.status === c)));
   filterSelect('f-ailink', 'ai_link', 'Any', (rows) => window.AR_LINKS.filter((c) => rows.some((r) => r.ai_link === c)));
-  document.querySelectorAll('#reset').forEach((b) => b.addEventListener('click', () => { window.arState.sel = null; dash.resetParams(); }));
+  document.querySelectorAll('#reset').forEach((b) => b.addEventListener('click', () => {
+    window.arState.sel = null;
+    const next = {}; window.AR_FILTERS.forEach((k) => { next[k] = null; }); dash.setParams(next);
+  }));
 })();
 </script>
 
@@ -641,11 +728,9 @@ document.querySelectorAll('.ar-sw[data-cat]').forEach((s) => { s.style.backgroun
     });
   }
   const one = () => window.arColor(0);
-  hbar('chart-category', 'by_category', 'category', 'category', 'Bar chart of cases by category', (r) => window.arCatColor(r.category), ['type']);
   hbar('chart-type', 'by_type', 'type', 'type', 'Bar chart of cases by type', (r) => window.arCatColor(r.category || ''), null);
   hbar('chart-sector', 'by_sector', 'sector', 'sector', 'Bar chart of cases by sector', one);
   hbar('chart-region', 'by_region', 'region', 'region', 'Bar chart of cases by region', one);
-  hbar('chart-impact', 'by_impact', 'impact', 'impact', 'Bar chart of cases by main impact', one);
   hbar('chart-ailink', 'by_ailink', 'ai_link', 'ai_link', 'Bar chart of cases by how sure the AI link is', one);
 
   dash.draw('chart-month', (el) => {
@@ -805,12 +890,13 @@ document.querySelectorAll('.ar-sw[data-cat]').forEach((s) => { s.style.backgroun
 <script>
 (function () {
   const F = window.arFmt;
-  const MF = ['kind', 'topic', 'region', 'country', 'month', 'status'];
+  const MF = ['kind', 'topic', 'region', 'country', 'status'];
+  const MF_LABELS = { kind: 'Kind', topic: 'Topic', region: 'Region', country: 'Country or body', status: 'Status' };
   const P = (k) => 'm_' + k;
   const KINDS = ['Law or rule', 'Guidance or standard', 'Investigation or penalty', 'Warning to financial firms', 'Security advisory', 'Government plan', 'Official assessment', 'International statement'];
   const STATUSES = ['In force', 'Starts later', 'Published', 'Investigation open', 'Decision made', 'Draft', 'Reported only'];
   const mState = { sel: null };
-  const mMatch = (r, p, skip) => MF.every((k) => (Array.isArray(skip) ? skip.includes(k) : k === skip) || p[P(k)] == null || p[P(k)] === '' || window.arHas(r, k, p[P(k)]));
+  const mMatch = (r, p, skip) => window.arInTime(r, window.arTime(p)) && MF.every((k) => (Array.isArray(skip) ? skip.includes(k) : k === skip) || p[P(k)] == null || p[P(k)] === '' || window.arHas(r, k, p[P(k)]));
   const uniq = (rows, k) => [...new Set(rows.flatMap((r) => window.arVals(r, k)))].sort((a, b) => a.localeCompare(b));
   const countBy = (rows, k, order) => {
     const c = new Map();
@@ -833,8 +919,8 @@ document.querySelectorAll('.ar-sw[data-cat]').forEach((s) => { s.style.backgroun
   dash.calc('m_summary', {
     inputs: ['measures', 'm_filtered'],
     title: 'Action counts',
-    description: 'How many actions the filters show, out of all of them.',
-    fn: (measures, m_filtered) => [{ n: m_filtered.length, total: measures.length }],
+    description: 'How many actions the filters show, out of all of them in the chosen time period.',
+    fn: (measures, m_filtered) => { const t = window.arTime(); return [{ n: m_filtered.length, total: measures.filter((r) => window.arInTime(r, t)).length }]; },
   });
   dash.calc('m_by_kind', {
     inputs: ['m_filtered'],
@@ -876,13 +962,17 @@ document.querySelectorAll('.ar-sw[data-cat]').forEach((s) => { s.style.backgroun
   mSelect('mf-topic', 'topic', 'All topics', (rows) => uniq(rows, 'topic'));
   mSelect('mf-region', 'region', 'All regions', (rows) => uniq(rows, 'region'));
   mSelect('mf-country', 'country', 'All', (rows) => uniq(rows, 'country'));
-  mSelect('mf-month', 'month', 'All months', (rows) => window.arMonthList(rows));
   mSelect('mf-status', 'status', 'Any status', (rows) => STATUSES.filter((s) => rows.some((r) => r.status === s)));
   document.querySelectorAll('#m-reset').forEach((b) => b.addEventListener('click', () => {
     mState.sel = null;
     const next = {}; MF.forEach((k) => { next[P(k)] = null; }); dash.setParams(next);
   }));
 
+  dash.draw('m-tags', (el) => {
+    dash.data('m_filtered');
+    const p = dash.params();
+    window.arTags(el, MF.filter((k) => p[P(k)] != null && p[P(k)] !== '').map((k) => [MF_LABELS[k], String(p[P(k)]), () => { mState.sel = null; dash.setParams({ [P(k)]: null }); }]));
+  });
   dash.draw('mf-count', (el) => { const d = dash.data('m_summary'); el.textContent = d.status === 'ok' && d.data && d.data[0] ? F.int(d.data[0].n) : '—'; });
   dash.draw('mf-total', (el) => { const d = dash.data('m_summary'); el.textContent = d.status === 'ok' && d.data && d.data[0] ? F.int(d.data[0].total) : '—'; });
 
