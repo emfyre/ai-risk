@@ -1,6 +1,6 @@
-# AI risk and cyber watch 2026
+# AI risk and cyber watch
 
-A dashboard of significant AI-related cyber cases made public in 2026, plus notable government and regulator actions on AI risk.
+A dashboard of significant AI-related cyber cases made public since January 2026, plus notable government and regulator actions on AI risk.
 
 This repository is a snapshot of the live dashboard, taken on 31 December 2026. Later updates to the live dashboard reach this repository only when a new snapshot is pushed.
 
@@ -12,7 +12,7 @@ This repository is a snapshot of the live dashboard, taken on 31 December 2026. 
   - **AI technical failures:** AI outages, harmful or wrong output, and AI agents that deleted data.
 - **48 government and regulator actions:** laws and rules, guidance, investigations, security advisories, warnings to financial firms, government plans and international statements.
 
-Coverage: cases and actions made public between 1 January and 31 December 2026. Every case and action was rechecked against its sources on 29 December 2026, and new cases were added on 30 and 31 December 2026.
+Coverage: cases and actions made public since 1 January 2026, with news checked up to 31 December 2026. Every case and action was rechecked against its sources on 29 December 2026, and new cases were added on 30 and 31 December 2026.
 
 ## How cases were chosen and labelled
 
