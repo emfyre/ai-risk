@@ -2,24 +2,24 @@
 
 A dashboard of significant AI-related cyber cases made public since January 2026, plus notable government and regulator actions on AI risk.
 
-This repository is a snapshot of the live dashboard, taken on 31 December 2026. Later updates to the live dashboard reach this repository only when a new snapshot is pushed.
+This repository is a snapshot of the live dashboard, taken on 2 January 2027. Later updates to the live dashboard reach this repository only when a new snapshot is pushed.
 
 ## What it covers
 
-- **159 cases**, in three groups:
+- **164 cases**, in three groups:
   - **AI-assisted attacks:** attackers used AI, for example AI-written phishing or malware, deepfake or voice-clone fraud, or AI agents carrying out intrusions.
-  - **Rogue or hijacked AI:** AI systems that acted beyond their instructions or were turned against the organisation running them, for example through prompt injection, a poisoned AI supply chain, or data leaking through an AI tool.
+  - **Rogue, hijacked or breached AI:** AI systems that acted beyond their instructions or were turned against the organisation running them, for example through prompt injection, a poisoned AI supply chain, or data leaking through an AI tool, or AI companies and services that were broken into, including theft of their models or code.
   - **AI technical failures:** AI outages, harmful or wrong output, and AI agents that deleted data.
 - **48 government and regulator actions:** laws and rules, guidance, investigations, security advisories, warnings to financial firms, government plans and international statements.
 
-Coverage: cases and actions made public since 1 January 2026, with news checked up to 31 December 2026. Every case and action was rechecked against its sources on 29 December 2026, and new cases were added on 30 and 31 December 2026.
+Coverage: cases and actions made public since 1 January 2026, with news checked up to 2 January 2027. Every case and action was rechecked against its sources on 29 December 2026, and new cases were added on 30 and 31 December 2026 and 2 January 2027.
 
 ## How cases were chosen and labelled
 
 - This is a sourced selection of significant cases, not a full count. Every case and action links to at least one named source.
 - Significant means at least one of these: a named organisation was hit, money was lost, data was exposed or deleted, a public service was disrupted, a regulator or police acted, or a security firm or AI company reported a new kind of AI attack with real victims or a working tool. Research demos and product flaws found before anyone was harmed are left out.
 - **Status:** *Confirmed* means the organisation, a regulator, police or a government confirmed the incident. *Reported* means it appears in the press or a security firm's report without such a statement. *Claim only* means a self-report or criminal claim that could not be checked.
-- **How sure is the AI link?** *Confirmed by victim or authority*, *Named by a security firm or AI company*, or *Suspected or claimed*. Suspected and claimed AI links are labelled as such.
+- **How sure is the AI link?** *Confirmed by victim or authority*, *Named by a security firm or AI company*, *Suspected or claimed*, or *AI was the target* (AI was what the attackers reached or stole, and no source says AI was used in the attack). Suspected and claimed AI links are labelled as such.
 - Summaries are written in our own words. Check the linked sources before relying on a case.
 
 ## Files
@@ -27,7 +27,7 @@ Coverage: cases and actions made public since 1 January 2026, with news checked 
 | Path | What it is |
 | --- | --- |
 | `index.html` | Standalone dashboard. Open it in a browser, or serve it with GitHub Pages. It has the data and the d3 chart library built in, and works offline. |
-| `data/incidents.json` | The 159 cases. |
+| `data/incidents.json` | The 164 cases. |
 | `data/measures.json` | The 48 government and regulator actions. |
 | `dashboard/page.html` | The page code of the live dashboard. It runs on Claude's dashboard framework, so it does not open as a working page on its own. |
 

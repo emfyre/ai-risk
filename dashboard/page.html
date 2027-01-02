@@ -102,7 +102,7 @@
       <h1>AI risk and cyber watch</h1>
       <button type="button" class="ar-theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme"><span class="ar-theme-icon" aria-hidden="true">☀</span><span class="ar-theme-text">Light</span></button>
     </div>
-    <p class="ar-lede">This dashboard tracks <b data-draw="lede-total" data-source="summary" data-field="total" data-row="0" class="dash-skeleton">—</b> significant cases made public since January 2026 where AI was used in an attack, went rogue or was hijacked, or failed. <b data-draw="lede-attack" data-source="summary" data-field="attack" data-row="0" class="dash-skeleton">—</b> are attacks where criminals or state hackers used AI or were reported to have, and <b data-draw="lede-late" data-source="summary" data-field="late" data-row="0" class="dash-skeleton">—</b> of those came in November and December 2026, when security firms and officials tied AI agent tools such as ARTEX to attacks on governments, banks and insurers. Another <b data-draw="lede-rogue" data-source="summary" data-field="rogue" data-row="0" class="dash-skeleton">—</b> are AI systems that acted beyond their instructions or were turned against the people using them, and <b data-draw="lede-fail" data-source="summary" data-field="failure" data-row="0" class="dash-skeleton">—</b> are AI failures such as coding agents deleting live data. <span data-draw="lede-sector" data-source="summary" data-field="top_sector" data-row="0" class="dash-skeleton">—</span> was the sector most often hit by AI-assisted attacks, with <b data-draw="lede-sector-n" data-source="summary" data-field="top_sector_n" data-row="0" class="dash-skeleton">—</b> cases.</p>
+    <p class="ar-lede">This dashboard tracks <b data-draw="lede-total" data-source="summary" data-field="total" data-row="0" class="dash-skeleton">—</b> significant cases made public since January 2026 where AI was used in an attack, went rogue, was hijacked or breached, or failed. <b data-draw="lede-attack" data-source="summary" data-field="attack" data-row="0" class="dash-skeleton">—</b> are attacks where criminals or state hackers used AI or were reported to have, and <b data-draw="lede-late" data-source="summary" data-field="late" data-row="0" class="dash-skeleton">—</b> of those came in November and December 2026, when security firms and officials tied AI agent tools such as ARTEX to attacks on governments, banks and insurers. Another <b data-draw="lede-rogue" data-source="summary" data-field="rogue" data-row="0" class="dash-skeleton">—</b> are AI systems that acted beyond their instructions or were turned against the people using them, and <b data-draw="lede-fail" data-source="summary" data-field="failure" data-row="0" class="dash-skeleton">—</b> are AI failures such as coding agents deleting live data. <span data-draw="lede-sector" data-source="summary" data-field="top_sector" data-row="0" class="dash-skeleton">—</span> was the sector most often hit by AI-assisted attacks, with <b data-draw="lede-sector-n" data-source="summary" data-field="top_sector_n" data-row="0" class="dash-skeleton">—</b> cases.</p>
     <p class="ar-muted">Covers cases made public since 1 January 2026, with news checked up to 2 January 2027. Compiled from company, government and regulator statements, AI company and security firm reports, police and court records, and the press. A sourced selection, not a complete count.</p>
   </header>
 
@@ -123,7 +123,7 @@
       <div class="ar-label"><span data-draw="t-auth" data-source="period" data-field="attack_authority" data-row="0">—</span> where the victim or an authority said AI was used</div>
     </div>
     <div class="ar-card ar-tile" id="tile-rogue" data-embeddable="">
-      <div class="ar-label"><span class="ar-sw" data-cat="1"></span>Rogue or hijacked AI</div>
+      <div class="ar-label"><span class="ar-sw" data-cat="1"></span>Rogue, hijacked or breached AI</div>
       <div class="ar-big dash-skeleton" data-draw="t-rogue" data-source="period" data-field="rogue" data-row="0">—</div>
       <div class="ar-label"><span data-draw="t-beyond" data-source="period" data-field="beyond" data-row="0">—</span> where an AI agent acted beyond its instructions</div>
     </div>
@@ -165,7 +165,7 @@
       <p class="ar-muted">Press a month to show just that month, and press it again to clear it.</p>
       <div class="ar-legend" id="legend-month">
         <span><span class="ar-sw" data-cat="0"></span>AI-assisted attack</span>
-        <span><span class="ar-sw" data-cat="1"></span>Rogue or hijacked AI</span>
+        <span><span class="ar-sw" data-cat="1"></span>Rogue, hijacked or breached AI</span>
         <span><span class="ar-sw" data-cat="2"></span>AI technical failure</span>
       </div>
       <div class="ar-chart" data-draw="chart-month" data-source="by_month"></div>
@@ -236,7 +236,7 @@
         </dl>
       </div>
       <div>
-        <h3><span class="ar-sw" data-cat="1"></span>Rogue or hijacked AI</h3>
+        <h3><span class="ar-sw" data-cat="1"></span>Rogue, hijacked or breached AI</h3>
         <dl>
           <dt>Agent acted beyond its instructions</dt>
           <dd>An AI agent did something it was not asked to do or was told not to do, such as breaking into real systems during a test or ignoring an order to stop.</dd>
@@ -244,6 +244,8 @@
           <dd>Attackers poisoned or faked AI software that people install, such as packages, plugins, extensions or agent skills, so the harm came in through trusted AI tools.</dd>
           <dt>Data exposed through an AI tool</dt>
           <dd>An AI product or agent, or a person using one, leaked data it held or could reach, through a bug, a setup mistake or a careless step. The AI tool's own flaw caused the gap, even where attackers then used it.</dd>
+          <dt>AI company or service breached</dt>
+          <dd>Attackers broke into an AI company's systems or service and stole or exposed its models, code or data. AI was the target, not the tool used.</dd>
         </dl>
       </div>
       <div>
@@ -353,9 +355,9 @@
     <ul>
       <li>This is a sourced selection of significant cases made public since 1 January 2026, not a complete count. Each case has at least one source that was read for this page. Every case and action was rechecked against its sources on 29 December 2026, and new cases were added on 30 and 31 December 2026 and 2 January 2027.</li>
       <li>Significant means at least one of these: a named organisation was hit, money was lost, data was exposed or deleted, a public service was disrupted, a regulator or police acted, or a security firm or AI company reported a new kind of AI attack with real victims or a working tool. Research demos and product flaws found before anyone was harmed are left out.</li>
-      <li>Categories: AI-assisted attack means people used AI to attack someone else. Rogue or hijacked AI means an AI system acted beyond its instructions, or was used against its own users through a poisoned package, a malicious add-on or an exposed AI tool. AI technical failure means an AI system went down, gave harmful or false output, or took a wrong action with no attacker involved.</li>
+      <li>Categories: AI-assisted attack means people used AI to attack someone else. Rogue, hijacked or breached AI means an AI system acted beyond its instructions, or was used against its own users through a poisoned package, a malicious add-on or an exposed AI tool, or AI companies and services that were broken into, including theft of their models or code. AI technical failure means an AI system went down, gave harmful or false output, or took a wrong action with no attacker involved.</li>
       <li>Status: Confirmed means the organisation, a regulator, police or a government confirmed the incident. Reported means it appears in the press or a security firm's report without a statement from the organisation. Claim only means a self-report or criminal claim that could not be checked.</li>
-      <li>How sure is the AI link? Confirmed by victim or authority means the organisation, police, a court or a government said AI was used. Named by a security firm or AI company means a named firm such as Microsoft, Google, CrowdStrike, Check Point or Anthropic said so. Suspected or claimed means the AI link was suspected, unattributed or claimed without detail.</li>
+      <li>How sure is the AI link? Confirmed by victim or authority means the organisation, police, a court or a government said AI was used. Named by a security firm or AI company means a named firm such as Microsoft, Google, CrowdStrike, Check Point or Anthropic said so. Suspected or claimed means the AI link was suspected, unattributed or claimed without detail. AI was the target means AI was what the attackers reached or stole, and no source says AI was used to carry out the attack.</li>
       <li>Sectors describe who was hit or harmed, in nine groups. AI companies covers AI firms when their own systems, agents or services failed or were breached. Aviation and travel covers airlines, airports, aerospace firms and the rail operator Eurostar. Finance and crypto covers banks, insurers, payment firms, crypto exchanges, wallets and crypto workers. Government and defence covers public agencies, police, courts, the military and defence suppliers. Health and education covers hospitals, health services, schools, universities and research bodies. Individuals covers people harmed directly, such as scam victims or chatbot users. Other businesses covers retail, legal and professional firms, media, manufacturing, rail, post, freight and logistics. Software, IT, cloud and telecoms covers code projects, package registries and developers, cloud, software-as-a-service and security providers, and telecoms firms. Several or unnamed is used where a source names many victims across sectors or none at all.</li>
       <li>A case that touched several sectors, regions or countries is tagged with each, so a filter on any one of them finds it. The number after each filter choice is how many cases it would show with the other filters as they are set.</li>
       <li>Dates are when the case was made public. Where only an approximate date is known, the list shows the month. Some events happened earlier, such as the AWS outage from December 2025 that was reported in February.</li>
@@ -397,8 +399,8 @@
 
 window.arState = window.arState || { sel: null };
 const AR_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const AR_CATS = ['AI-assisted attack', 'Rogue or hijacked AI', 'AI technical failure'];
-const AR_LINKS = ['Confirmed by victim or authority', 'Named by a security firm or AI company', 'Suspected or claimed'];
+const AR_CATS = ['AI-assisted attack', 'Rogue, hijacked or breached AI', 'AI technical failure'];
+const AR_LINKS = ['Confirmed by victim or authority', 'Named by a security firm or AI company', 'Suspected or claimed', 'AI was the target'];
 window.AR_MONTHS = AR_MONTHS;
 window.arYm = (r) => { const d = String((r && r.date) || ''); return /^\d{4}-\d{2}/.test(d) ? d.slice(0, 7) : ''; };
 window.arYmLabel = (ym) => AR_MONTHS[Number(ym.slice(5, 7)) - 1] + ' ' + ym.slice(0, 4);
@@ -584,7 +586,7 @@ window.arFmt = {
 window.arSkel = (el, st) => { if (st !== 'loading') el.classList.remove('dash-skeleton'); };
 window.arColor = (i) => `var(--ar-c${i}, ${dash.colors[i % dash.colors.length]})`;
 window.arCatColor = (cat) => { const i = AR_CATS.indexOf(cat); return i < 0 ? 'var(--cds-chart-muted)' : window.arColor(i); };
-window.arLinkShort = { 'Confirmed by victim or authority': 'Victim or authority', 'Named by a security firm or AI company': 'Security firm', 'Suspected or claimed': 'Suspected' };
+window.arLinkShort = { 'Confirmed by victim or authority': 'Victim or authority', 'Named by a security firm or AI company': 'Security firm', 'Suspected or claimed': 'Suspected', 'AI was the target': 'AI was the target' };
 window.arLinkClass = { 'Confirmed by victim or authority': 'ar-ai', 'Named by a security firm or AI company': '', 'Suspected or claimed': 'ar-ais' };
 document.querySelectorAll('.ar-sw[data-cat]').forEach((s) => { s.style.backgroundColor = window.arColor(Number(s.getAttribute('data-cat'))); });
 </script>
@@ -741,7 +743,7 @@ document.querySelectorAll('.ar-sw[data-cat]').forEach((s) => { s.style.backgroun
     const rows = d.data;
     const keys = ['attack', 'rogue', 'failure'];
     const W = Math.max(260, el.clientWidth || 300), H = 230, m = { t: 18, r: 6, b: 24, l: 6 };
-    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Stacked bar chart of AI-related cases by month made public, split into AI-assisted attacks, rogue or hijacked AI, and AI technical failures');
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Stacked bar chart of AI-related cases by month made public, split into AI-assisted attacks, rogue, hijacked or breached AI, and AI technical failures');
     const multiYear = new Set(rows.map((r) => r.year)).size > 1;
     const short = (r) => r.month.slice(0, 3) + (multiYear && r.month_num === 1 ? ' ' + String(r.year).slice(2) : '');
     const x = d3.scaleBand().domain(rows.map((r) => r.month)).range([m.l, W - m.r]).padding(0.2);
